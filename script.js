@@ -10,6 +10,7 @@ const windSpeedEl = document.getElementById("wind-speed");
 const rainChanceEl = document.getElementById("rain-chance");
 const pressureEl = document.getElementById("pressure");
 const humidityEl = document.getElementById("humidity");
+const cityNameEl = document.getElementById("city-name");
 let cities = [];
 searchBtn.addEventListener("click", () => {
   const city = searchInput.value;
@@ -95,7 +96,7 @@ windSpeedEl.textContent = `${windSpeed} km/h`;
 
     tempEl.textContent = `${temperature}°`;
     conditionEl.textContent = condition;
-
+    cityNameEl.textContent = `📍 ${data.name}`;
     const today = new Date();
     dateEl.textContent = today.toDateString();
 

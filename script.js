@@ -112,3 +112,48 @@ document.addEventListener("click", (e) => {
     suggestions.style.display = "none";
   }
 });
+
+
+async function getWeatherByCoords(lat, lon) {
+  try {
+    const response = await fetch(
+      `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`
+    );
+    const data = await response.json();
+
+    const temperature = Math.round(data.main.temp);
+    const condition = data.weather[0].description;
+    const windSpeed = Math.round(data.wind.speed * 3.6);
+    const rainChance = data.rain ? Math.round((data.rain["1h"] / 10) * 100) : 0;
+    const pressure = data.main.pressure;
+    const humidity = data.main.humidity;
+
+    tempEl.textContent = `${temperature}°`;
+    conditionEl.textContent = condition;
+    windSpeedEl.textContent = `${windSpeed} km/h`;
+    rainChanceEl.textContent = `${rainChance}%`;
+    pressureEl.textContent = `${pressure} mb`;
+    humidityEl.textContent = `${humidity}%`;
+    cityNameEl.textContent = `📍 ${data.name}, ${data.sys.country}`;
+
+    const today = new Date();
+    dateEl.textContent = today.toDateString();
+
+  } catch (error) {
+    console.error("Geolocation weather error:", error);
+  }
+}
+
+window.addEventListener("load", () => {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        getWeatherByCoords(latitude, longitude);
+      },
+      (error) => {
+        console.warn("Location denied or unavailable:", error.message);
+      }
+    );
+  }
+});
